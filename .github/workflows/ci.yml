@@ -56,6 +56,9 @@ jobs:
         run: npm ci
 
       - name: Verify source and package artifacts
+        env:
+          # Bound CPU contention while both regional HTTP catalogs are exercised.
+          VITEST_MAX_WORKERS: ${{ matrix.os == 'macos-26-intel' && '2' || '' }}
         run: npm run verify
 
       - name: Upload redaction evidence
