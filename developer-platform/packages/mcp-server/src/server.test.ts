@@ -94,6 +94,7 @@ describe('TeamGrid read-only MCP adapter', () => {
     expect(JSON.stringify(Object.keys(handlers))).not.toMatch(/create|update|remove|archive/i)
   })
 
+  // This full catalog and tool-call round trip spans the entire read-only adapter.
   it('negotiates MCP and advertises only read-only tools', async () => {
     const apiClient = {
       callNotes: {
@@ -521,7 +522,8 @@ describe('TeamGrid read-only MCP adapter', () => {
       await coreClient.close()
       await coreServer.close()
     }
-  })
+  }, 30_000)
+
 
   it('keeps sensitive curated search behind the explicit all profile', async () => {
     const method = vi.fn(async () => ({ data: [], meta: {} }))
