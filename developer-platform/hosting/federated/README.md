@@ -3,7 +3,7 @@
 Private, separate Node service for the full 208-tool integration. Start with
 `node developer-platform/hosting/federated/main.mjs`, or build its dedicated
 Dockerfile from the repository root. The public SDK remains driver-independent.
-The private service pins MongoDB driver 6.21.0 in its own lockfile. Node and the
+The private service pins MongoDB driver 7.10.0 in its own lockfile. Node and the
 App/Mongo/SDK release families are unchanged.
 
 This is an unqualified deployment candidate. Hosting, database/replica topology,
@@ -155,7 +155,7 @@ Mongo URI options are restricted to replicaSet, TLS, authSource, authMechanism
 and tlsCAFile. Invalid certificate/hostname bypasses, direct/sharded/load-balanced
 connections and implicit default DBs are unsupported. Driver retries and logging
 are disabled; selection/connect/checkout/socket deadlines and a 20-connection
-pool are bounded. See the [driver connection options](https://www.mongodb.com/docs/drivers/node/v6.x/connect/connection-options/).
+pool are bounded. See the [driver connection options](https://www.mongodb.com/docs/drivers/node/v7.x/connect/connection-options/).
 
 Precreate five collections: `control`, `routes`, `browsers`, `admission`, `probes`.
 Give the dedicated service identity only find/insert/update/createIndex/listIndexes

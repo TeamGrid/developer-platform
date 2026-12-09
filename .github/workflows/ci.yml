@@ -174,14 +174,14 @@ jobs:
           SOURCE_REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           uname -r
-          test "$(docker run --rm --network none --entrypoint node "teamgrid-federated-mcp:$SOURCE_REVISION" --version)" = v24.22.1
+          test "$(docker run --rm --network none --entrypoint node "teamgrid-federated-mcp:$SOURCE_REVISION" --version)" = v24.24.0
           bash developer-platform/hosting/federated/smoke-image.sh "teamgrid-federated-mcp:$SOURCE_REVISION"
       - name: Require the final-image security gate before publication
         env:
           SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           python3 .scripts/runtime-image-security.py --image "teamgrid-federated-mcp:$SOURCE_SHA" --source-sha "$SOURCE_SHA" --component mcp-federated \
-            --node-runtime 24.22.1 --tooling .scripts/runtime-security/scanner-tooling.json \
+            --node-runtime 24.24.0 --tooling .scripts/runtime-security/scanner-tooling.json \
             --cache "$HOME/.cache/teamgrid-runtime-image-security" \
             --output "$RUNNER_TEMP/teamgrid-runtime-image-security/mcp-federated"
       - name: Publish verified global image only from protected main
@@ -224,7 +224,7 @@ jobs:
           SOURCE_SHA: ${{ github.sha }}
         run: |
           python3 .scripts/runtime-image-security.py --image "teamgrid-federated-mcp:$SOURCE_SHA" --source-sha "$SOURCE_SHA" --component mcp-federated \
-            --node-runtime 24.22.1 --tooling .scripts/runtime-security/scanner-tooling.json \
+            --node-runtime 24.24.0 --tooling .scripts/runtime-security/scanner-tooling.json \
             --cache "$HOME/.cache/teamgrid-runtime-image-security" \
             --output "$RUNNER_TEMP/teamgrid-runtime-image-security/mcp-federated" \
             --finalize-publication "ghcr.io/teamgrid/teamgrid-federated-mcp:$SOURCE_SHA"
