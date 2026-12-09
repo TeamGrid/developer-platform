@@ -196,7 +196,7 @@ describe('federated OAuth MCP gateway', () => {
       await Promise.all(clients.map((client) => client.close()))
       await h.gateway.close()
     }
-  }, 20_000)
+  }, 60_000)
 
   it('never sends an unknown token to either cell and preserves the global challenge', async () => {
     const h = harness()

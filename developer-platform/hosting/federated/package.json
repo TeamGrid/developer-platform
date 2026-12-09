@@ -12,6 +12,6 @@
     "audit": "npm audit --omit=dev --audit-level=low"
   },
   "dependencies": {
-    "mongodb": "6.21.0"
+    "mongodb": "7.10.0"
   }
 }
