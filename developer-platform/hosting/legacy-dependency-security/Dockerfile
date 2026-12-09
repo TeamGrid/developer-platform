@@ -1,5 +1,5 @@
 # Freeze the regional application; replace only audited runtime dependencies and Node/OS.
-FROM node:24.22.1-bookworm-slim@sha256:55fb5f5a527ea2c5c4a95f963e48ef90aa38c7b346054fdc8ee9957a2b55d205 AS dependencies
+FROM node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS dependencies
 WORKDIR /opt/teamgrid/developer-platform
 COPY developer-platform/hosting/legacy-dependency-security/manifests/ ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=low
@@ -18,5 +18,5 @@ LABEL com.teamgrid.dependency-security-base-image="ghcr.io/teamgrid/teamgrid-mcp
 # Remove inherited global package managers after copying the patched Node tree.
 RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack /opt/yarn-v* \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg /usr/local/bin/corepack
-RUN test "$(node --version)" = v24.22.1
+RUN test "$(node --version)" = v24.24.0
 USER node
