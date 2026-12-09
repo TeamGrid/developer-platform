@@ -524,7 +524,6 @@ describe('TeamGrid read-only MCP adapter', () => {
     }
   }, 30_000)
 
-
   it('keeps sensitive curated search behind the explicit all profile', async () => {
     const method = vi.fn(async () => ({ data: [], meta: {} }))
     const apiClient = new Proxy(
